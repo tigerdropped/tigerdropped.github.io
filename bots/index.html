@@ -20,7 +20,7 @@
     
     <!-- style & script -->
     <link rel="stylesheet" href="/assets/css/style.css">
-    <script src="/assets/js/script.js" defer></script>
+    <script type="module" src="/assets/js/script.js"></script>
 </head>
 <body>
 
@@ -28,7 +28,7 @@
     <header class="nav-header flex-row">
         <a href="../" class="logo"><strong>Tigerdropped</strong></a>
         <nav>
-            <a href="#latest">Latest</a>
+            <a href="#bots">Latest</a>
             <a href="#all">All</a>
             <a href="#series">Series</a>
             <a href="#legacy">Legacy</a>
@@ -48,7 +48,7 @@
                 <h2>Latest ST Cards</h2>
                 <a href="" class="btn-outline">Placeholder</a>
             </div>
-            <div id="recent-bots-feed" class="flex-auto-scroll">
+            <div id="recent-bots-feed" class="flex-auto-scroll" data-gallery-filter="latest">
                 <!-- JS controls bot cards -->
             </div>
         </section>
@@ -62,7 +62,7 @@
                 <a href="" class="btn-outline">Placeholder</a>
             </div>
             <!-- Empty container where JS will inject the 2-3 newest gallery items -->
-            <div id="full-bots-gallery" class="flex-auto-wrap">
+            <div id="full-bots-gallery" class="flex-auto-wrap" data-gallery-filter="all">
                 <!-- JS controls bot cards -->
             </div>
         </section>
@@ -73,12 +73,9 @@
         <section id="series" class="feed-section">
             <div class="flex-row">
                 <h2>Series</h2>
-                <a href="" class="btn-outline">Placeholder</a>
             </div>
-            <!-- Empty container where JS will inject the 2-3 newest gallery items -->
-            <div id="recent-gallery-feed" class="flex-auto-scroll">
-                <article class="card">Loading latest design...</article>
-                <article class="card">Loading latest design...</article>
+            <div id="series-bots-gallery" class="series-groups" data-gallery-filter="series">
+                <!-- JS controls series groups -->
             </div>
         </section>
 
@@ -90,7 +87,7 @@
                 <h2>Legacy cards</h2>
             </div>
             <!-- Empty container where JS will inject the 2-3 newest gallery items -->
-            <div id="legacy-bots-gallery" class="flex-auto-wrap">
+            <div id="legacy-bots-gallery" class="flex-auto-wrap" data-gallery-filter="legacy">
                 <!-- JS controls bot cards -->
             </div>
         </section>
@@ -113,54 +110,116 @@
     </footer>
 
     <!-- Modal gallery -->
-    <div id="bot-modal" class="modal-overlay hidden">
+    <div id="bot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-container">
-    
-            <!-- Gallery information -->
+
+            <!-- Modal header -->
             <header class="modal-header flex-row">
-                <button class="filters modal-btn">
-                    .
+                <button id="modal-sidebar-toggle" class="modal-btn modal-btn-pill" type="button" aria-expanded="true" aria-controls="modal-sidebar" title="Toggle browse sidebar">
+                    <span aria-hidden="true">☰</span>
+                    <span>Browse</span>
                 </button>
-                <h3 id="modal-title">Character Name</h3>
-                <button id="modal-close" class="modal-btn">
+
+                <div class="modal-title-group">
+                    <h3 id="modal-title">Character Name</h3>
+                    <span id="modal-subtitle" class="modal-subtitle"></span>
+                </div>
+
+                <button id="modal-close" class="modal-btn" type="button" aria-label="Close modal" title="Close (Esc)">
                     ✕
                 </button>
             </header>
 
-            <!-- modal contents -->
+            <!-- Modal body -->
             <div id="modal-content" class="modal-body">
-                <!-- Left side / Card -->
-                <aside class="modal-left" id="modal-card-slot">
-                   <!-- JavaScript will inject the card here -->
+
+                <!-- Collapsible Browse & Filter Sidebar -->
+                <aside id="modal-sidebar" class="modal-sidebar" aria-label="Browse characters">
+                    <div class="modal-sidebar-controls">
+                        <input id="modal-search" class="modal-search" type="search" placeholder="Search name, series, tag..." aria-label="Search characters">
+                        <div class="modal-filter-pills" id="modal-filter-pills" role="tablist" aria-label="Filter characters">
+                            <button type="button" class="filter-pill active" data-filter="all">All</button>
+                            <button type="button" class="filter-pill" data-filter="latest">Latest</button>
+                            <button type="button" class="filter-pill" data-filter="series">Series</button>
+                            <button type="button" class="filter-pill" data-filter="legacy">Legacy</button>
+                        </div>
+                    </div>
+                    <div id="modal-sidebar-list" class="modal-sidebar-list">
+                        <!-- JS injects filterable character list -->
+                    </div>
                 </aside>
 
-                <!-- RIGHT: Full Description -->
-                <main class="modal-right">
+                <!-- Main Modal Area -->
+                <div class="modal-main">
+                    <div class="modal-workspace">
 
-                    <section class="modal-char-info">
-
-                        <details class="modal-dropdown">
-                            <summary>                            
-                                <h2>Lore & Details</h2>
-                            </summary>
-                            <div id="modal-description">
-                                <!-- JavaScript will inject the fullDescription here -->
+                        <!-- Left Column: Dedicated Character Profile & Downloads (decoupled from gallery .card) -->
+                        <aside class="modal-profile" id="modal-profile">
+                            <div class="modal-portrait-wrap">
+                                <button id="modal-portrait-zoom" class="modal-portrait-btn" type="button" title="View full image">
+                                    <img id="modal-portrait" src="" alt="">
+                                </button>
+                                <div id="modal-badges" class="modal-badges flex-row"></div>
                             </div>
-                        </details>
 
-                    </section>
+                            <div id="modal-dates" class="modal-dates"></div>
 
-                    <!-- FOOTER: Mini Gallery -->
-                    <footer class="modal-footer">
-                        <div class="mini-gallery-scroll" id="modal-mini-gallery">
-                            <!-- Tiny avatars will inject here -->
-                        </div>
-                    </footer>
+                            <div id="modal-alts" class="modal-section-box hidden">
+                                <h4>Versions / Alts</h4>
+                                <div id="modal-alts-list" class="modal-alts-list"></div>
+                            </div>
 
-                </main>
+                            <div id="modal-downloads" class="modal-section-box">
+                                <h4>Downloads</h4>
+                                <div id="modal-downloads-primary" class="modal-downloads-col"></div>
+                                <div id="modal-scripts-wrap" class="modal-scripts-wrap hidden">
+                                    <h5>Scripts / Lorebooks</h5>
+                                    <div id="modal-scripts-list" class="modal-scripts-list"></div>
+                                </div>
+                            </div>
+
+                            <div id="modal-tags-wrap" class="modal-section-box">
+                                <h4>Tags</h4>
+                                <div id="modal-tags" class="char-tags flex-row"></div>
+                            </div>
+                        </aside>
+
+                        <!-- Right Column: Preview, Raw HTML Lore & Extra Images -->
+                        <section class="modal-details">
+                            <p id="modal-preview-quote" class="modal-preview-quote hidden"></p>
+
+                            <div class="modal-char-info">
+                                <details class="modal-dropdown" open>
+                                    <summary>
+                                        <h2>Lore &amp; Details</h2>
+                                    </summary>
+                                    <div id="modal-description" class="modal-description-html">
+                                        <!-- JS injects fullDescription HTML -->
+                                    </div>
+                                </details>
+
+                                <details id="modal-extras-section" class="modal-dropdown hidden" open>
+                                    <summary>
+                                        <h2>Extra Images</h2>
+                                    </summary>
+                                    <div id="modal-extras-grid" class="modal-extras-grid">
+                                        <!-- JS injects extras/ gallery -->
+                                    </div>
+                                </details>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
             </div>
-
         </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="image-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button id="lightbox-close" class="modal-btn lightbox-close" type="button" aria-label="Close image preview">✕</button>
+        <img id="lightbox-img" src="" alt="">
     </div>  
 </body>
 </html>
