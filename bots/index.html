@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,12 +17,15 @@
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+        rel="stylesheet">
+
     <!-- style & script -->
     <link rel="stylesheet" href="/assets/css/style.css">
     <script type="module" src="/assets/js/script.js"></script>
 </head>
+
 <body>
 
     <!-- Navigation -->
@@ -115,7 +119,8 @@
 
             <!-- Modal header -->
             <header class="modal-header flex-row">
-                <button id="modal-sidebar-toggle" class="modal-btn modal-btn-pill" type="button" aria-expanded="true" aria-controls="modal-sidebar" title="Toggle browse sidebar">
+                <button id="modal-sidebar-toggle" class="modal-btn modal-btn-pill" type="button" aria-expanded="true"
+                    aria-controls="modal-sidebar" title="Toggle browse sidebar">
                     <span aria-hidden="true">☰</span>
                     <span>Browse</span>
                 </button>
@@ -136,8 +141,10 @@
                 <!-- Collapsible Browse & Filter Sidebar -->
                 <aside id="modal-sidebar" class="modal-sidebar" aria-label="Browse characters">
                     <div class="modal-sidebar-controls">
-                        <input id="modal-search" class="modal-search" type="search" placeholder="Search name, series, tag..." aria-label="Search characters">
-                        <div class="modal-filter-pills" id="modal-filter-pills" role="tablist" aria-label="Filter characters">
+                        <input id="modal-search" class="modal-search" type="search"
+                            placeholder="Search name, series, tag..." aria-label="Search characters">
+                        <div class="modal-filter-pills" id="modal-filter-pills" role="tablist"
+                            aria-label="Filter characters">
                             <button type="button" class="filter-pill active" data-filter="all">All</button>
                             <button type="button" class="filter-pill" data-filter="latest">Latest</button>
                             <button type="button" class="filter-pill" data-filter="series">Series</button>
@@ -156,31 +163,34 @@
                         <!-- Left Column: Dedicated Character Profile & Downloads (decoupled from gallery .card) -->
                         <aside class="modal-profile" id="modal-profile">
                             <div class="modal-portrait-wrap">
-                                <button id="modal-portrait-zoom" class="modal-portrait-btn" type="button" title="View full image">
+                                <button id="modal-portrait-zoom" class="modal-portrait-btn" type="button"
+                                    title="View full image">
                                     <img id="modal-portrait" src="" alt="">
                                 </button>
                                 <div id="modal-badges" class="modal-badges flex-row"></div>
                             </div>
 
-                            <div id="modal-dates" class="modal-dates"></div>
+                            <div class="column-wrap">
+                                <div id="modal-dates" class="modal-dates"></div>
 
-                            <div id="modal-alts" class="modal-section-box hidden">
-                                <h4>Versions / Alts</h4>
-                                <div id="modal-alts-list" class="modal-alts-list"></div>
-                            </div>
-
-                            <div id="modal-downloads" class="modal-section-box">
-                                <h4>Downloads</h4>
-                                <div id="modal-downloads-primary" class="modal-downloads-col"></div>
-                                <div id="modal-scripts-wrap" class="modal-scripts-wrap hidden">
-                                    <h5>Scripts / Lorebooks</h5>
-                                    <div id="modal-scripts-list" class="modal-scripts-list"></div>
+                                <div id="modal-alts" class="modal-section-box hidden">
+                                    <h4>Versions / Alts</h4>
+                                    <div id="modal-alts-list" class="modal-alts-list"></div>
                                 </div>
-                            </div>
 
-                            <div id="modal-tags-wrap" class="modal-section-box">
-                                <h4>Tags</h4>
-                                <div id="modal-tags" class="char-tags flex-row"></div>
+                                <div id="modal-downloads" class="modal-section-box">
+                                    <h4>Downloads</h4>
+                                    <div id="modal-downloads-primary" class="modal-downloads-col"></div>
+                                    <div id="modal-lorebook-wrap" class="modal-scripts-wrap hidden">
+                                        <h5>Lorebook</h5>
+                                        <div id="modal-lorebook-list" class="modal-scripts-list"></div>
+                                    </div>
+                                </div>
+
+                                <div id="modal-tags-wrap" class="modal-section-box">
+                                    <h4>Tags</h4>
+                                    <div id="modal-tags" class="char-tags flex-row"></div>
+                                </div>
                             </div>
                         </aside>
 
@@ -218,8 +228,10 @@
 
     <!-- Image Lightbox -->
     <div id="image-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
-        <button id="lightbox-close" class="modal-btn lightbox-close" type="button" aria-label="Close image preview">✕</button>
+        <button id="lightbox-close" class="modal-btn lightbox-close" type="button"
+            aria-label="Close image preview">✕</button>
         <img id="lightbox-img" src="" alt="">
-    </div>  
+    </div>
 </body>
+
 </html>
