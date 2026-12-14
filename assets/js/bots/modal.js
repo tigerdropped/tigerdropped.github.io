@@ -35,8 +35,8 @@ export function setupModal(bots, modal) {
     altsBox: modal.querySelector('#modal-alts'),
     altsList: modal.querySelector('#modal-alts-list'),
     downloadsPrimary: modal.querySelector('#modal-downloads-primary'),
-    scriptsWrap: modal.querySelector('#modal-scripts-wrap'),
-    scriptsList: modal.querySelector('#modal-scripts-list'),
+    lorebookWrap: modal.querySelector('#modal-lorebook-wrap'),
+    lorebookList: modal.querySelector('#modal-lorebook-list'),
     tags: modal.querySelector('#modal-tags'),
 
     detailsPane: modal.querySelector('.modal-details'),
@@ -200,12 +200,13 @@ export function setupModal(bots, modal) {
         els.altsList.innerHTML = alts
           .map(alt => {
             const isCurrent = alt.id === bot.id;
-            const chipLabel = alt.altLabel || alt.id;
+            const chipLabel = alt.altLabel || alt.characterVersion || alt.id;
             return `
               <button
                 type="button"
                 class="alt-chip ${isCurrent ? 'is-active' : ''}"
                 data-modal-bot-id="${escapeHtml(alt.id)}"
+                title="${escapeHtml(alt.id)}"
               >
                 ${escapeHtml(chipLabel)}
               </button>`;
@@ -214,28 +215,32 @@ export function setupModal(bots, modal) {
       }
     }
 
-    // Vertical downloads column (.png, .json, and .zip bundle or placeholder)
+    // Vertical downloads column (.png, .json, and .zip bundle only if built)
     if (els.downloadsPrimary) {
-      const bundleControl = bot.bundle
+      const bundleLink = bot.bundle
         ? `<a class="btn" href="${assetUrl(bot.bundle)}" download="${safeId}.zip">Download Bundle (.zip)</a>`
-        : `<button type="button" class="btn btn-disabled" disabled title="ZIP bundle not available yet">Bundle (.zip) — Pending</button>`;
+        : '';
 
       els.downloadsPrimary.innerHTML = `
         <a class="btn" href="${imageUrl}" download="${safeId}.png">Download Card (.png)</a>
         <a class="btn" href="${cardUrl}" download="${safeId}.json">Download Data (.json)</a>
-        ${bundleControl}
+        ${bundleLink}
       `;
     }
 
-    if (els.scriptsWrap && els.scriptsList) {
-      const scripts = bot.scripts || [];
-      els.scriptsWrap.classList.toggle('hidden', scripts.length === 0);
-      els.scriptsList.innerHTML = scripts
-        .map(script => `
-          <a class="btn-outline modal-script-btn" href="${assetUrl(script.path)}" download="${escapeHtml(script.name)}">
-            ${escapeHtml(script.name)}
-          </a>`)
-        .join('');
+    if (els.lorebookWrap && els.lorebookList) {
+      const lorebook = bot.lorebook;
+      els.lorebookWrap.classList.toggle('hidden', !lorebook?.path);
+      if (lorebook?.path) {
+        const label = lorebook.bookName || lorebook.name;
+        const count = lorebook.entries ? ` (${lorebook.entries})` : '';
+        els.lorebookList.innerHTML = `
+          <a class="btn-outline modal-script-btn" href="${assetUrl(lorebook.path)}" download="${escapeHtml(lorebook.name)}">
+            ${escapeHtml(label)}${escapeHtml(count)}
+          </a>`;
+      } else {
+        els.lorebookList.innerHTML = '';
+      }
     }
 
     if (els.tags) {

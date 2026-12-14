@@ -4,7 +4,6 @@ import { assetUrl, botPageUrl, displayName, escapeHtml, getSeriesList, newestFir
 
 export function renderBotCard(bot, galleryFilter = 'all') {
   const image = assetUrl(bot.image);
-  const card = assetUrl(bot.card);
   const title = escapeHtml(displayName(bot));
   const safeId = escapeHtml(bot.id);
 
@@ -15,12 +14,8 @@ export function renderBotCard(bot, galleryFilter = 'all') {
 
   const analyticsParts = [];
   if (bot.alts) analyticsParts.push('<span class="alt-count">Alts available</span>');
-  if (bot.scripts?.length) analyticsParts.push(`<span class="script-count">${bot.scripts.length} Script(s)</span>`);
+  if (bot.lorebook) analyticsParts.push('<span class="script-count">Lorebook</span>');
   if (bot.extraImages?.length) analyticsParts.push(`<span class="extra-count">${bot.extraImages.length} Extra(s)</span>`);
-
-  const bundleAction = bot.bundle
-    ? `<a class="btn" href="${assetUrl(bot.bundle)}" download="${safeId}.zip">Get .zip</a>`
-    : '';
 
   return `
     <article class="card ${bot.legacy ? 'legacy' : ''}">
@@ -43,11 +38,6 @@ export function renderBotCard(bot, galleryFilter = 'all') {
         <div class="char-analytics flex-row">${analyticsParts.join('')}</div>
         ${bot.previewText ? `<p>${bot.previewText}</p>` : ''}
       </section>
-      <div class="char-actions flex-row">
-        <a class="btn" href="${image}" download="${safeId}.png">Get .png</a>
-        <a class="btn" href="${card}" download="${safeId}.json">Get .json</a>
-        ${bundleAction}
-      </div>
     </article>`;
 }
 

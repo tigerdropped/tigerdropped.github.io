@@ -60,7 +60,7 @@ export function getAltsForBot(bots, bot) {
 }
 
 export function hasBotExtras(bot) {
-  return Boolean(bot?.scripts?.length || bot?.extraImages?.length);
+  return Boolean(bot?.lorebook || bot?.extraImages?.length);
 }
 
 export function isAltBot(bot) {
